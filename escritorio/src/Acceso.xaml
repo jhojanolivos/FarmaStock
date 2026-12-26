@@ -1,0 +1,56 @@
+﻿<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{DynamicResource Paper}">
+ <Grid.ColumnDefinitions><ColumnDefinition Width="45*"/><ColumnDefinition Width="55*"/></Grid.ColumnDefinitions>
+ <Grid Background="{DynamicResource Pine}">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="46,44,28,0">
+   <StackPanel Orientation="Horizontal">
+    <Path Data="{DynamicResource Mark}" Fill="{DynamicResource Lime}" VerticalAlignment="Center"/>
+    <TextBlock Text="FarmaStock" FontFamily="Georgia" FontSize="34" Foreground="#FAFAE9" Margin="14,0,0,2"/>
+   </StackPanel>
+  </StackPanel>
+  <Viewbox Grid.Row="1" Margin="22,16,22,12" Stretch="Uniform" MaxHeight="520" MaxWidth="550">
+   <Canvas Width="450" Height="400" ClipToBounds="True" IsHitTestVisible="False">
+    <Ellipse Width="288" Height="288" Canvas.Left="82" Canvas.Top="48" Stroke="#528471" StrokeThickness="1.4"/>
+    <Ellipse Width="244" Height="244" Canvas.Left="104" Canvas.Top="70" Fill="#1A5148"/>
+    <Path Stroke="#83B399" StrokeThickness="1.4" Data="M30,340 H420 M55,349 H395 M89,358 H360 M145,367 H304 M219,40 H235 M227,32 V48 M60,165 H74 M67,158 V172 M370,188 H382 M376,182 V194"/>
+    <Path Fill="#CAE172" Data="M93,281 C110,197 95,132 59,84 C117,121 124,192 97,282 Z M105,200 Q99,142 151,116 Q155,172 105,200 M102,178 Q48,159 37,110 Q93,124 102,178 M86,125 Q48,113 49,55 Q94,78 86,125 M101,156 Q75,108 115,80 Q135,117 101,156 M105,234 Q61,220 53,182 Q100,187 105,234"/>
+    <Path Stroke="#17483F" StrokeThickness="1.5" Data="M61,77 L82,116 M111,96 L104,142 M53,128 L98,172 M139,137 L109,192 M65,193 L95,226"/>
+    <Path Fill="#F2A361" Stroke="#0D3D37" StrokeThickness="4" Data="M128,154 V112 H189 V154 Q219,165 219,190 V319 Q219,336 202,336 H115 Q97,336 97,319 V190 Q97,165 128,154 Z"/>
+    <Path Fill="#F9EACA" Stroke="#0D3D37" StrokeThickness="4" Data="M120,94 H198 V120 H120 Z M97,204 H219 V287 H97 Z"/>
+    <Path Stroke="#194B40" StrokeThickness="2" Data="M130,98 V115 M138,98 V115 M146,98 V115 M154,98 V115 M162,98 V115 M170,98 V115 M178,98 V115 M186,98 V115 M110,194 Q110,172 139,163 V131 M107,301 V320 H161"/>
+    <Path Data="{DynamicResource Mark}" Fill="#164B42" Canvas.Left="122" Canvas.Top="227"/>
+    <Path Stroke="#0D3D37" StrokeThickness="4" Fill="#D6E980" Data="M239,244 L334,83 C351,54 394,80 374,108 L259,253 Z"/>
+    <Path Stroke="#1A5148" StrokeThickness="2" Data="M277,202 L363,99 Q370,89 358,83 M304,137 L331,157"/>
+    <Path Fill="#F6F1D7" Stroke="#0D3D37" StrokeThickness="4" Data="M161,213 H374 Q369,281 312,309 L315,336 H223 L226,309 Q170,285 161,213 Z"/>
+    <Path Fill="#0D3D37" Data="M195,253 Q211,288 251,299 H226 Q197,278 195,253 M225,308 H312 V315 H225 Z"/>
+    <Path Stroke="#286052" StrokeThickness="2" Data="M337,242 L324,269 M328,242 L312,276 M319,242 L299,283 M310,242 L287,288 M301,242 L277,291 M292,242 L267,292 M283,242 L260,289 M274,242 L252,285 M265,242 L246,280 M256,242 L240,274 M247,242 L235,266 M238,242 L231,257"/>
+    <Path Fill="#F6F1D7" Stroke="#0D3D37" StrokeThickness="4" Data="M156,208 H376 Q386,208 386,219 Q386,230 376,230 H156 Q146,230 146,219 Q146,208 156,208Z"/>
+    <Path Fill="#F6F1D7" Stroke="#0D3D37" StrokeThickness="4" Data="M59,315 L100,289 A13,13 0 0 1 114,311 L73,337 A13,13 0 0 1 59,315 Z"/>
+    <Path Fill="#D6E980" Stroke="#0D3D37" StrokeThickness="4" Data="M59,315 L80,302 L94,324 L73,337 A13,13 0 0 1 59,315 Z"/>
+    <Ellipse Canvas.Left="352" Canvas.Top="317" Width="35" Height="19" Stroke="#0D3D37" StrokeThickness="3" Fill="#F2A361"/>
+    <Path Stroke="#0D3D37" StrokeThickness="2" Data="M363,319 L376,334"/>
+   </Canvas>
+  </Viewbox>
+  <Border Grid.Row="2" Margin="46,0,46,38" BorderThickness="0,1,0,0" BorderBrush="#648A78" Padding="0,14,0,0">
+   <TextBlock Text="INVENTARIO DE FARMACIA" FontFamily="Consolas" FontSize="14" Foreground="#DCF09E"/>
+  </Border>
+ </Grid>
+ <StackPanel Grid.Column="1" Width="366" VerticalAlignment="Center">
+  <TextBlock FontFamily="Georgia" FontSize="34" Text="Iniciar sesión" Margin="0,0,0,28"/>
+  <TextBlock Text="Correo electrónico" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <TextBox x:Name="Email" AutomationProperties.Name="Correo electrónico" MaxLength="160" Height="43" Margin="0,0,0,18"/>
+  <TextBlock Text="Contraseña" FontWeight="SemiBold" Margin="0,0,0,6"/>
+  <PasswordBox x:Name="Password" AutomationProperties.Name="Contraseña" MaxLength="72" Height="43"/>
+  <Button x:Name="Login" Style="{DynamicResource Principal}" Height="46" Margin="0,25,0,0" FontSize="16" Content="Entrar" IsDefault="True"/>
+  <TextBlock x:Name="LoginMessage" MinHeight="55" TextWrapping="Wrap" Margin="0,10,0,0" FontSize="14" Foreground="{DynamicResource Error}"/>
+  <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Rule}" Padding="0,15,0,0">
+   <DockPanel>
+    <Button x:Name="Ping" DockPanel.Dock="Right" Content="Verificar" Padding="11,4" MinHeight="30" FontSize="13"/>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock x:Name="Health" FontWeight="SemiBold" FontSize="13"/>
+     <TextBlock x:Name="Address" Foreground="{DynamicResource Muted}" FontSize="12" FontFamily="Consolas" MaxWidth="268" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" Margin="0,4,0,0"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+ </StackPanel>
+</Grid>

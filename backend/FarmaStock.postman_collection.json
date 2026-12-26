@@ -1,0 +1,333 @@
+{
+  "info": {
+    "name": "FarmaStock · Inventario por lotes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Asigna la clave de acceso a la variable privada password de tu entorno. Ejecuta las solicitudes en orden sobre una base de demostración. Cada ejecución crea registros."
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:3000/api"
+    },
+    {
+      "key": "correo",
+      "value": "admin@farmastock.test"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01 · Verificar servidor",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Iniciar sesión",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+              "if (pm.response.code===200) pm.environment.set('token',pm.response.json().token);",
+              "pm.collectionVariables.set('serie',Date.now().toString());"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Crear proveedor",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/proveedores",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Distribuidora de prueba\",\n  \"nit\": \"DEMO-{{serie}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+              "if (pm.response.code===201) pm.collectionVariables.set('prov',pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Crear medicamento",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/medicamentos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Acetaminofén de prueba\",\n  \"codigo_barras\": \"TEST-{{serie}}\",\n  \"principio_activo\": \"Acetaminofén\",\n  \"concentracion\": \"500 mg\",\n  \"presentacion\": \"Caja\",\n  \"categoria_id\": 1,\n  \"stock_minimo\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+              "if (pm.response.code===201) pm.collectionVariables.set('med',pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Recibir 20 cajas",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/entradas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicamento_id\": {{med}},\n  \"proveedor_id\": {{prov}},\n  \"numero_lote\": \"LARGO\",\n  \"fecha_vencimiento\": \"{{vence}}\",\n  \"cantidad\": 20,\n  \"solicitud_id\": \"{{$guid}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('vence', new Date(Date.now()+100*86400000).toISOString().slice(0,10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · Recibir 5 cajas con vencimiento próximo",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/entradas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicamento_id\": {{med}},\n  \"proveedor_id\": {{prov}},\n  \"numero_lote\": \"CORTO\",\n  \"fecha_vencimiento\": \"{{vence}}\",\n  \"cantidad\": 5,\n  \"solicitud_id\": \"{{$guid}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('vence', new Date(Date.now()+10*86400000).toISOString().slice(0,10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 · Retirar 8 cajas por FEFO",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/salidas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicamento_id\": {{med}},\n  \"cantidad\": 8,\n  \"solicitud_id\": \"{{$guid}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+              "pm.test('Retira 5 del lote corto y 3 del largo',()=>pm.expect(pm.response.json().detalle.map(x=>[x.numero_lote,x.cantidad])).to.eql([['CORTO',5],['LARGO',3]]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 · Verificar saldo de 17 cajas",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/inventario",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+              "pm.test('Saldo esperado',()=>pm.expect(pm.response.json().find(x=>x.id==pm.collectionVariables.get('med')).disponible).to.eql(17));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 · Revisar trazabilidad",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/movimientos?medicamento_id={{med}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 · Revisar alertas",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/alertas?dias=30",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Respuesta satisfactoria', () => pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

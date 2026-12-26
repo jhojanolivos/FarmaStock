@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.log
+*.local
+coverage/
+*.zip
+
+.mysql/
+.mysql-data/
+
+.mysql-db/
+mysql-datos/
