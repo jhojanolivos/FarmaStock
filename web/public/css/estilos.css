@@ -1,0 +1,86 @@
+:root {
+    --verde: #0b6b4f;
+    --verde-oscuro: #084f3a;
+    --tinta: #1c2a26;
+    --gris: #5a6964;
+    --linea: #d8e0dd;
+    --fondo: #f4f7f6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 1.6rem; margin: 0 0 20px; }
+h2 { font-size: 1.1rem; margin: 28px 0 10px; }
+a { color: var(--verde); }
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+/* Barra superior */
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 12px 24px; background: var(--verde-oscuro); color: #fff; }
+.barra a, .barra .enlace { color: #fff; }
+.barra .marca { font-weight: 600; text-decoration: none; }
+.barra nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.barra nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; }
+.barra nav a:hover, .barra nav a[aria-current] { background: rgb(255 255 255 / 16%); }
+.barra form { display: flex; gap: 14px; }
+
+/* Botones */
+.boton { display: inline-block; padding: 9px 18px; border: 1px solid var(--verde); border-radius: 6px; background: var(--verde); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.boton:hover { background: var(--verde-oscuro); }
+.boton.secundario { background: #fff; color: var(--verde); }
+.boton.secundario:hover { background: #e7f1ed; }
+.enlace { padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
+.peligro { color: #a32020; }
+
+/* Formularios */
+input, select { width: 100%; height: 42px; padding: 8px 10px; border: 1px solid #a9b7b2; border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+label { display: block; font-size: .9rem; font-weight: 600; }
+label input, label select { margin-top: 4px; font-size: 1rem; font-weight: 400; }
+.campos { display: grid; gap: 16px; padding: 22px; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.dos { max-width: 720px; grid-template-columns: 1fr 1fr; }
+.ancho { grid-column: 1 / -1; }
+.fila { display: flex; flex-wrap: wrap; align-items: flex-end; }
+.crece { flex: 1 1 240px; }
+.corto { width: 110px; }
+.medio { flex: 1 1 150px; }
+.columnas .campos { margin-bottom: 14px; }
+.botones { display: flex; align-items: center; gap: 18px; }
+.nota { align-self: end; margin: 0; color: var(--gris); }
+.buscador { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.buscador input { max-width: 340px; }
+.encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0 16px; }
+.encabezado .boton { margin-bottom: 16px; }
+.login { max-width: 360px; margin: 10vh auto 0; }
+
+/* Panel */
+.resumen { display: flex; flex-wrap: wrap; margin: 0; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.resumen div { flex: 1 1 180px; padding: 16px 22px; }
+.resumen dt { color: var(--gris); }
+.resumen dd { margin: 0; font-size: 2rem; font-weight: 600; line-height: 1.2; }
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 0 24px; }
+
+/* Tablas */
+.tabla { overflow-x: auto; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; vertical-align: top; }
+th { color: var(--gris); font-size: .85rem; white-space: nowrap; }
+tbody tr { border-top: 1px solid var(--linea); }
+td small { display: block; color: var(--gris); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.junto { white-space: nowrap; }
+.acciones { display: flex; gap: 14px; }
+.etiqueta { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.ambar { background: #fdefc8; color: #6d4a00; }
+.gris { background: #e4e9e7; color: #43514c; }
+.rojo { background: #fbdada; color: #8a1616; }
+
+/* Mensajes */
+.aviso { margin: 0 0 18px; padding: 11px 16px; border-radius: 6px; }
+.aviso.ok { background: #d9efe5; color: #07402e; }
+.aviso.error { background: #fbdada; color: #7a1313; }
+.vacio { padding: 20px; border: 1px dashed #a9b7b2; border-radius: 8px; color: var(--gris); }
+
+@media (max-width: 560px) {
+    .dos { grid-template-columns: 1fr; }
+    .barra .marca { flex: 1; }
+    .barra nav { order: 1; flex: 1 0 100%; margin: 0 -12px; }
+}

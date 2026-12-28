@@ -2,6 +2,17 @@
 
 Primera etapa del ACA de Arquitectura de Software · CUN. La API centraliza el inventario de una farmacia en una sola sede. Las aplicaciones web, Windows y Android consumirán el mismo servicio. Esta entrega contiene el backend y la base de datos. Las interfaces de usuario corresponden a la siguiente etapa.
 
+## Sitio web
+
+El sitio web está en la carpeta [web](web/README.md). Usa la misma API y la misma base de datos que la aplicación de escritorio. Necesita PHP 8.1 o superior, con el comando `php` disponible en el PATH.
+
+1. Enciende la API con **backend/iniciar-mysql.cmd** y deja esa ventana abierta.
+2. Opcional: para cargar productos de prueba en una instalación vacía, abre otra consola en la carpeta **backend** y ejecuta `node scripts/inventario-prueba.js`.
+3. Haz doble clic en **web/iniciar.bat** y abre [el sitio web](http://127.0.0.1:8000).
+4. Entra con el correo y la clave de **backend/acceso-mysql.local**. Ese archivo se crea en cada equipo la primera vez que se enciende la API.
+
+Los diagramas de componentes, despliegue, secuencia y base de datos están en [web/diagramas](web/diagramas/README.md).
+
 ## 1. Arranque en Windows x64
 
 En el equipo de desarrollo ya se prepararon MySQL y las dependencias. Para una copia nueva, extrae el ZIP completo en una carpeta con permisos de escritura. Usa Node.js con npm (se probó Node 20.19.4 para MySQL, se recomienda Node 24 para disponer también del modo SQLite). La primera ejecución en un equipo nuevo necesita internet, curl.exe, tar.exe y los componentes de ejecución de Visual C++ compatibles con el servidor.
